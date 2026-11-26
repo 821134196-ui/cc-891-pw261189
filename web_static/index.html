@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>嵌套数组二级索引 · 文档库演示</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <h1>基础文档库 · 嵌套数组元素二级索引</h1>
+  <div class="toolbar">
+    <label>单文档数组元素上限 cap
+      <input id="cap-input" type="number" min="1" max="64" style="width:5rem">
+    </label>
+    <button id="cap-btn" class="secondary">应用 cap</button>
+    <button id="reset-counters" class="secondary">清零写入计数</button>
+    <button id="reset-all" class="danger">重置种子数据</button>
+  </div>
+</header>
+
+<section class="stats-bar" id="stats-bar"></section>
+
+<main>
+  <!-- 左：样本编辑 -->
+  <section class="pane pane-left">
+    <h2>① 文档样本编辑</h2>
+    <div class="index-info" id="index-info"></div>
+    <div id="doc-list"></div>
+    <h3>新建 / 替换文档</h3>
+    <label>文档 id（留空自动生成）
+      <input id="edit-id" placeholder="例如 p5">
+    </label>
+    <textarea id="edit-doc" rows="14" spellcheck="false"></textarea>
+    <div class="row">
+      <button id="save-doc">保存文档（触发差量索引更新）</button>
+      <button id="reorder-doc" class="secondary">用当前 id 重排数组顺序</button>
+    </div>
+    <p id="edit-msg" class="msg"></p>
+
+    <h3>样例查询（点击载入）</h3>
+    <div id="sample-queries"></div>
+  </section>
+
+  <!-- 中：查询构造 + 候选 + 过滤原因 + 结果 -->
+  <section class="pane pane-main">
+    <h2>② 查询与三栏解释</h2>
+    <div class="query-form">
+      <div id="pred-rows"></div>
+      <div class="row wrap">
+        <button id="add-pred" class="secondary">+ 谓词</button>
+        <label>语义
+          <select id="strategy">
+            <option value="same_element">同一元素（same_element）</option>
+            <option value="any_element">任意元素（any_element）</option>
+          </select>
+        </label>
+        <label>索引路线
+          <select id="route">
+            <option value="positional">位置索引（保留元素位置）</option>
+            <option value="candidate">候选索引（只存文档候选）</option>
+          </select>
+        </label>
+        <button id="run-query">执行查询</button>
+      </div>
+      <p id="query-msg" class="msg"></p>
+      <p id="verify-badge" class="badge hidden"></p>
+    </div>
+
+    <div class="three-cols">
+      <div class="col col-candidates">
+        <h3>候选记录 <span class="count" id="count-candidates"></span></h3>
+        <div id="col-candidates" class="col-body"></div>
+      </div>
+      <div class="col col-rejected">
+        <h3>过滤原因 <span class="count" id="count-rejected"></span></h3>
+        <div id="col-rejected" class="col-body"></div>
+      </div>
+      <div class="col col-results">
+        <h3>最后结果 <span class="count" id="count-results"></span></h3>
+        <div id="col-results" class="col-body"></div>
+      </div>
+    </div>
+    <div id="explain-notes" class="notes"></div>
+  </section>
+</main>
+
+<footer>
+  两条索引路线处理完全相同的写入序列并各自累计写计数；
+  查询结果始终与全表扫描真值（ground truth）核对。
+  反例与写入开销基准见 <code>scripts/</code> 与 <code>tests/</code>。
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
